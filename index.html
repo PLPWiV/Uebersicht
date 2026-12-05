@@ -1,0 +1,481 @@
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Lager-Übersicht Bärchen-Eck</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Bild oben (anklickbares Lager mit Wegen), Infofeld darunter, auf breiten Schirmen nebeneinander. */
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --ink:#18212d; --muted:#586272; --line:#d3d9e2;
+  --in:#1b8556; --out:#cf5c14; --neon:#d1226f; --blue:#2a5aa6; --crate:#d9b27a; --wood:#b9824a;
+  --soft:#eaf0f7; --warn:#fff3df;
+  --head:-apple-system,'Segoe UI',Arial,sans-serif; --body:-apple-system,'Segoe UI',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10161f; --panel:#18212d; --ink:#e8edf4; --muted:#a2adbd; --line:#2d3a4b;
+    --in:#45c58a; --out:#ff9a55; --neon:#ff5aa5; --blue:#7aa9ee; --crate:#a97c47; --wood:#8a6034;
+    --soft:#202c3b; --warn:#3a2f1d; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10161f; --panel:#18212d; --ink:#e8edf4; --muted:#a2adbd; --line:#2d3a4b;
+  --in:#45c58a; --out:#ff9a55; --neon:#ff5aa5; --blue:#7aa9ee; --crate:#a97c47; --wood:#8a6034;
+  --soft:#202c3b; --warn:#3a2f1d; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 32px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:16px}
+h1{font:700 24px/1.2 var(--head);margin:0}
+.sub{color:var(--muted);margin:4px 0 0}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--body);fill:var(--ink)}
+.st{stroke:var(--ink);stroke-width:2}
+.lbl{font-weight:600;font-size:20px}
+.small{font-size:15px}
+.hs{cursor:pointer;outline:none}
+.halo{fill:transparent;stroke:var(--neon);stroke-width:3;stroke-dasharray:7 5;opacity:0;rx:10}
+.hs:hover .halo,.hs:focus-visible .halo{opacity:.55}
+.hs.on .halo{opacity:1}
+.badge circle,.badge rect{fill:var(--ink)} .badge text{fill:var(--bg);font:700 17px var(--head);text-anchor:middle}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:600 14px var(--body);border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px}
+.chip:hover,.chip:focus-visible{border-color:var(--neon)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel h2{font:700 20px/1.25 var(--head);margin:0 0 6px;text-wrap:balance}
+.panel p{margin:8px 0}
+.tag{display:inline-block;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.formula{background:var(--soft);border-left:4px solid var(--blue);padding:8px 10px;margin:10px 0;font-weight:500;border-radius:4px}
+.merk{background:var(--warn);border-radius:6px;padding:8px 10px;margin:10px 0;font-weight:600}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .25em;line-height:1.3}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em 2px}
+.frac>span:last-child{padding:2px .35em 0}
+td.n{text-align:right;white-space:nowrap}
+th.n{text-align:right}
+
+th{background:var(--soft);font-weight:600}
+tr.sum td{font-weight:600;background:var(--soft);border-top:2px solid var(--ink)}
+details{border:1px solid var(--line);border-radius:6px;margin:8px 0;background:var(--panel)}
+summary{cursor:pointer;padding:8px 10px;font-weight:600}
+details blockquote{margin:0;padding:0 10px 10px;color:var(--ink)}
+details .par{font-weight:600;display:block;margin-bottom:2px}
+.ex{color:var(--muted);font-size:13px}
+.foot{color:var(--muted);font-size:13px}
+.work h2{font:700 20px/1.25 var(--head);margin:0 0 4px}
+.work p{margin:4px 0 12px;color:var(--muted)}
+.work table{width:100%}
+.work h3.lkh{font:700 16px var(--head);margin:6px 0 6px}
+.work .lkw{overflow-x:auto;margin:0 0 14px}
+.work table.lk{border-collapse:collapse;min-width:680px}
+.work table.lk th,.work table.lk td{border:1px solid var(--line);padding:6px 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.work table.lk th{background:var(--soft);font-size:13px}
+.work table.lk td:nth-child(n+3){text-align:right}
+.work table.lk.bk td{text-align:left}
+.work table.lk.bk{min-width:0}
+.work table.lk.bk input.num{width:90px}
+.work table.lk tr.stt td{background:var(--soft);font:600 14px var(--body);text-align:left}
+.work table.lk tr.sum td{border-top:2px solid var(--ink);font-weight:600}
+.work table.lk td.gap{background:#fff8d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .work table.lk td.gap{background:#3a3520}}
+:root[data-theme="dark"] .work table.lk td.gap{background:#3a3520}
+.work table.lk td.gap input.num{width:7.5em}
+:root{--k1:#dbe8ff;--k1t:#1b4bb8;--k2:#d9f3e2;--k2t:#13703a;--k3:#ffe6cc;--k3t:#a64b00;--k4:#eadcff;--k4t:#6422c0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k1:#1d2c52;--k1t:#9dbcff;--k2:#17382a;--k2t:#7fdba1;--k3:#43301a;--k3t:#ffbb80;--k4:#32244f;--k4t:#c8a8ff}}
+:root[data-theme="dark"]{--k1:#1d2c52;--k1t:#9dbcff;--k2:#17382a;--k2t:#7fdba1;--k3:#43301a;--k3t:#ffbb80;--k4:#32244f;--k4t:#c8a8ff}
+.k1,.k2,.k3,.k4{font-weight:600;border-radius:3px;padding:0 3px}
+.k1,td.k1{background:var(--k1);color:var(--k1t)}.k2,td.k2{background:var(--k2);color:var(--k2t)}
+.k3,td.k3{background:var(--k3);color:var(--k3t)}.k4,td.k4{background:var(--k4);color:var(--k4t)}
+.work .legend{margin:6px 0 10px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.work .loes{border-left:4px solid var(--blue);background:var(--soft);border-radius:6px;padding:8px 14px;margin:10px 0;font-size:14px}
+.work .loes ol{margin:6px 0 0;padding-left:20px}.work .loes li{margin:3px 0}
+.work p.ref{margin:2px 0 4px;font-size:14px}
+.work th,.work td{white-space:normal;text-align:left;vertical-align:top}
+.work td.sc{width:140px;font-weight:600}
+.work td.sc small{display:block;color:var(--muted);font-weight:400}
+.work textarea{width:100%;min-height:88px;resize:vertical;font:15px/1.45 var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px}
+.work textarea:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.work td.zg{width:128px}
+.work .sach{background:var(--soft);border-left:4px solid var(--blue);border-radius:4px;padding:8px 10px;margin:0 0 12px;color:var(--ink)}
+.work td.vg{font-size:14px}
+.work .sach dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 24px;margin:8px 0 0}
+.work .sach dt{font-weight:600}
+.work .sach dd{margin:0;font-variant-numeric:tabular-nums}
+.work td.vg b{font-weight:600}
+.work td.ei{width:300px}
+.work .lue{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
+.work .lue span{flex:1 1 100%;font-size:14px}
+.work input.num{width:9em;font:15px var(--body);color:var(--ink);background:#fff8d6;border:1px solid var(--line);border-radius:6px;padding:6px 8px;text-align:right}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .work input.num{background:#3a3520}}
+:root[data-theme="dark"] .work input.num{background:#3a3520}
+.work input.num.ok,.work textarea.ok{border-color:var(--in);box-shadow:0 0 0 2px color-mix(in srgb,var(--in) 35%,transparent)}
+.work input.num.bad{border-color:var(--out);box-shadow:0 0 0 2px color-mix(in srgb,var(--out) 35%,transparent)}
+.work .muster{margin:6px 0 0;padding:8px 10px;border-radius:6px;background:var(--soft);color:var(--ink);font-size:14px}
+.work textarea{min-height:76px}
+.grd{margin:14px 0}
+
+.btn{font:600 14px var(--body);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer;min-height:36px}
+.hb{font:600 12px var(--body);margin-left:8px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+.hb:hover,.hb:focus-visible{border-color:var(--neon)}
+.work table.lk tr.hlp td{background:var(--soft);border-left:4px solid var(--neon);text-align:left;white-space:normal;font-size:14px;padding:8px 12px}
+.btn:hover,.btn:focus-visible{border-color:var(--neon)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.msg{color:var(--muted);font-size:13px}
+@media (max-width:640px){
+  .work table.st,.work table.st tbody,.work table.st tr,.work table.st td{display:block;width:100%}
+  .work table.st thead{display:none}
+  .work table.st tr{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:10px}
+  .work table.st td{border:0;padding:4px 0}
+  .work td.sc,.work td.zg,.work td.ei{width:auto}
+}
+@media (prefers-reduced-motion:no-preference){.halo{transition:opacity .15s}}
+[hidden]{display:none!important}
+.thema{font:700 22px/1.3 var(--head);text-align:center;text-wrap:balance;max-width:40ch;margin:0 auto}
+.thema.link{cursor:pointer}
+.sub{text-align:center}
+.start{padding:0}
+.startbtn{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;padding:22px 16px;background:var(--soft);color:var(--ink);border:2px dashed var(--neon);border-radius:10px;cursor:pointer;font:inherit;text-align:center}
+.startbtn:hover,.startbtn:focus-visible{background:var(--panel)}
+.startbtn svg{width:min(260px,70%)}
+.stt{font:700 20px/1.3 var(--head);text-wrap:balance;max-width:34ch}
+.sth{font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1 id="ttl" class="thema">Gegenstände des Umlaufvermögens mit Hilfe der permanenten Durchschnittswertermittlung bewerten</h1>
+    <p class="sub" id="subtxt" hidden>Klickt die Bilder an, um die Inhalte und den Arbeitsauftrag zu öffnen. Die Zahlen geben die Reihenfolge an. Das Zahlenbeispiel verwendet den Rohstoff Farbstoff.</p>
+  </header>
+
+<section class="card start" id="start"><button type="button" class="startbtn" id="go">
+<svg viewBox="0 0 260 140" aria-hidden="true">
+<line x1="10" y1="118" x2="250" y2="118" stroke="var(--line)" stroke-width="3"/>
+<rect x="30" y="76" width="64" height="42" rx="4" fill="var(--crate)" class="st"/>
+<rect x="98" y="76" width="64" height="42" rx="4" fill="var(--crate)" class="st"/>
+<rect x="64" y="34" width="64" height="42" rx="4" fill="var(--crate)" class="st"/>
+<line x1="40" y1="96" x2="84" y2="96" stroke="var(--wood)" stroke-width="3"/><line x1="108" y1="96" x2="152" y2="96" stroke="var(--wood)" stroke-width="3"/><line x1="74" y1="54" x2="118" y2="54" stroke="var(--wood)" stroke-width="3"/>
+<circle cx="205" cy="62" r="28" fill="var(--panel)" class="st"/>
+<text x="205" y="73" text-anchor="middle" style="font:700 30px var(--head)">Ø</text>
+</svg>
+<span class="sth">Thema öffnen</span></button></section>
+
+  <div class="grid" hidden>
+    <div class="card">
+      <svg viewBox="0 0 800 450" role="group" aria-label="Übersicht: Lager mit Zugang, Abgang, Lagerkartei, Stichtag, Vergleich und Bilanz">
+        <!-- Boden -->
+        <line x1="20" y1="222" x2="780" y2="222" stroke="var(--line)" stroke-width="2"/>
+
+        <!-- Lieferant + Zugang -->
+        <g class="hs" data-id="zugang" tabindex="0" role="button" aria-label="Zugang, Schritt 1">
+          <rect class="halo" x="22" y="62" width="268" height="140"/>
+          <rect x="32" y="100" width="82" height="52" rx="5" fill="var(--crate)" class="st"/>
+          <path d="M114 118 h26 l14 16 v18 h-40z" fill="var(--wood)" class="st"/>
+          <circle cx="56" cy="156" r="10" fill="var(--ink)"/><circle cx="130" cy="156" r="10" fill="var(--ink)"/>
+          <text x="95" y="190" class="small" text-anchor="middle">Lieferant</text>
+          <line x1="170" y1="126" x2="268" y2="126" stroke="var(--in)" stroke-width="8"/>
+          <polygon points="266,108 292,126 266,144" fill="var(--in)"/>
+          <text x="222" y="104" class="lbl" text-anchor="middle" style="fill:var(--in)">Zugang</text>
+          <g class="badge"><circle cx="222" cy="168" r="14"/><text x="222" y="174">1</text></g>
+        </g>
+
+        <!-- Lager -->
+        <g class="hs" data-id="lager" tabindex="0" role="button" aria-label="Lager, Vorräte im Umlaufvermögen">
+          <rect class="halo" x="294" y="32" width="212" height="182"/>
+          <rect x="300" y="40" width="200" height="170" rx="8" fill="var(--panel)" class="st"/>
+          <text x="400" y="64" class="lbl" text-anchor="middle">Lager</text>
+          <line x1="312" y1="132" x2="488" y2="132" class="st"/><line x1="312" y1="192" x2="488" y2="192" class="st"/>
+          <g fill="var(--crate)" class="st" stroke-width="1.5">
+            <rect x="318" y="98" width="48" height="34"/><rect x="376" y="98" width="48" height="34"/><rect x="434" y="98" width="48" height="34"/>
+            <rect x="318" y="158" width="48" height="34"/><rect x="376" y="158" width="48" height="34"/><rect x="434" y="158" width="48" height="34"/>
+          </g>
+          <text x="400" y="84" class="small" text-anchor="middle" style="fill:var(--muted)">Vorräte</text>
+        </g>
+
+        <!-- Abgang -->
+        <g class="hs" data-id="abgang" tabindex="0" role="button" aria-label="Abgang, Schritt 2">
+          <rect class="halo" x="510" y="62" width="270" height="140"/>
+          <line x1="516" y1="126" x2="618" y2="126" stroke="var(--out)" stroke-width="8"/>
+          <polygon points="616,108 642,126 616,144" fill="var(--out)"/>
+          <text x="572" y="104" class="lbl" text-anchor="middle" style="fill:var(--out)">Abgang</text>
+          <rect x="660" y="96" width="100" height="62" rx="5" fill="var(--wood)" class="st"/>
+          <circle cx="690" cy="86" r="12" fill="var(--crate)" class="st"/>
+          <text x="710" y="190" class="small" text-anchor="middle">Produktion</text>
+          <g class="badge"><circle cx="572" cy="168" r="14"/><text x="572" y="174">2</text></g>
+        </g>
+
+        <!-- Lagerkartei -->
+        <g class="hs" data-id="kartei" tabindex="0" role="button" aria-label="Lagerkartei">
+          <rect class="halo" x="322" y="228" width="156" height="68"/>
+          <line x1="400" y1="210" x2="400" y2="236" class="st" stroke-dasharray="4 4"/>
+          <rect x="332" y="236" width="136" height="52" rx="4" fill="var(--panel)" class="st"/>
+          <line x1="340" y1="258" x2="460" y2="258" stroke="var(--line)" stroke-width="2"/><line x1="340" y1="270" x2="460" y2="270" stroke="var(--line)" stroke-width="2"/>
+          <text x="400" y="252" class="small" text-anchor="middle" style="font-weight:600">Lagerkartei</text>
+        </g>
+
+        <line x1="20" y1="312" x2="780" y2="312" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 7"/>
+
+        <!-- Stichtag -->
+        <g class="hs" data-id="stichtag" tabindex="0" role="button" aria-label="Endbestand und Tageswert, Schritt 3 und 4">
+          <rect class="halo" x="40" y="322" width="162" height="116"/>
+          <rect x="52" y="332" width="138" height="98" rx="8" fill="var(--panel)" class="st"/>
+          <rect x="52" y="332" width="138" height="28" rx="8" fill="var(--neon)"/>
+          <text x="121" y="352" text-anchor="middle" style="fill:#fff;font-weight:600;font-size:16px">Abschluss</text>
+          <text x="121" y="404" text-anchor="middle" style="font:700 28px var(--head)">Stichtag</text>
+          <g class="badge"><rect x="166" y="322" width="36" height="28" rx="14"/><text x="184" y="341" style="font-size:13px">3–4</text></g>
+        </g>
+        <line x1="204" y1="380" x2="262" y2="380" stroke="var(--ink)" stroke-width="5"/><polygon points="260,368 280,380 260,392" fill="var(--ink)"/>
+
+        <!-- Waage / Vergleich -->
+        <g class="hs" data-id="waage" tabindex="0" role="button" aria-label="Vergleich, strenges Niederstwertprinzip, Schritt 5">
+          <rect class="halo" x="282" y="318" width="266" height="124"/>
+          <text x="415" y="338" class="lbl" text-anchor="middle">Vergleich</text>
+          <polygon points="415,352 399,438 431,438" fill="var(--wood)" class="st"/>
+          <line x1="318" y1="378" x2="512" y2="354" class="st" stroke-width="4"/>
+          <line x1="318" y1="378" x2="318" y2="392" class="st"/><line x1="512" y1="354" x2="512" y2="366" class="st"/>
+          <rect x="284" y="392" width="68" height="28" rx="4" fill="var(--panel)" class="st"/><text x="318" y="412" class="small" text-anchor="middle">Ø 4,60 €</text>
+          <rect x="480" y="366" width="64" height="28" rx="4" fill="var(--panel)" class="st"/><text x="512" y="386" class="small" text-anchor="middle">4,20 €</text>
+          <g class="badge"><circle cx="492" cy="334" r="14"/><text x="492" y="340">5</text></g>
+        </g>
+        <line x1="552" y1="380" x2="604" y2="380" stroke="var(--ink)" stroke-width="5"/><polygon points="602,368 622,380 602,392" fill="var(--ink)"/>
+
+        <!-- Bilanz -->
+        <g class="hs" data-id="bilanz" tabindex="0" role="button" aria-label="Bilanzansatz, außerplanmäßige Abschreibung und Buchung, Schritt 6 und 7">
+          <rect class="halo" x="618" y="322" width="170" height="116"/>
+          <rect x="628" y="332" width="150" height="98" rx="6" fill="var(--panel)" class="st"/>
+          <text x="703" y="354" text-anchor="middle" style="font-weight:700;font-size:17px">Bilanz</text>
+          <line x1="628" y1="362" x2="778" y2="362" class="st" stroke-width="1.5"/><line x1="703" y1="362" x2="703" y2="430" class="st" stroke-width="1.5"/>
+          <text x="634" y="384" style="font-size:14px;fill:var(--muted)">Aktiva</text>
+          <text x="634" y="406" style="font-size:14px;font-weight:600">Rohstoffe</text>
+          <text x="634" y="423" style="font-size:13px">5.460,00 €</text>
+          <text x="709" y="384" style="font-size:14px;fill:var(--muted)">Passiva</text>
+          <g class="badge"><rect x="746" y="322" width="36" height="28" rx="14"/><text x="764" y="341" style="font-size:13px">6–7</text></g>
+        </g>
+        <!-- Arbeitsauftrag -->
+        <g class="hs" data-id="aufgabe" tabindex="0" role="button" aria-label="Arbeitsauftrag öffnen">
+          <rect class="halo" x="560" y="226" width="170" height="80"/>
+          <rect x="590" y="236" width="110" height="64" rx="5" fill="var(--wood)" class="st"/>
+          <rect x="598" y="246" width="94" height="48" rx="3" fill="var(--panel)" class="st" stroke-width="1.5"/>
+          <rect x="632" y="231" width="26" height="12" rx="3" fill="var(--ink)"/>
+          <line x1="606" y1="260" x2="684" y2="260" stroke="var(--line)" stroke-width="2"/><line x1="606" y1="270" x2="684" y2="270" stroke="var(--line)" stroke-width="2"/><line x1="606" y1="280" x2="660" y2="280" stroke="var(--line)" stroke-width="2"/>
+          <text x="645" y="224" class="small" text-anchor="middle" style="font-weight:600">Arbeitsauftrag</text>
+        </g>
+      </svg>
+      <div class="steps" id="chips" hidden></div>
+    </div>
+
+    <div class="card panel" id="panel" aria-live="polite"></div>
+  </div>
+  <section class="card work" id="work" hidden>
+    <button type="button" class="btn" id="back" style="margin-bottom:10px">← Zurück zur Übersicht</button>
+    <h2>Arbeitsauftrag 2: Lagerbewertung Schritt für Schritt</h2>
+    <p>Lest den Fall. Die Rechenwege und Regeln stehen in der Übersicht. Ergänzt die gelben Felder in der Lagerkartei und bucht die außerplanmäßige Abschreibung. Mit „Hilfe“ erscheint der passende Schritt.</p>
+    <div class="sach"><b>Sachverhalt (Farbstoff)</b>
+      <dl><dt>Anfangsbestand</dt><dd>am 1.1.: <span class="k1">1.000 kg zu 4,00 € je kg</span></dd><dt>Zugang</dt><dd>am 10.3.: <span class="k2">1.500 kg zu 5,00 € je kg</span></dd><dt>Abgang</dt><dd>am 15.6.: <span class="k3">1.200 kg</span></dd><dt>Tageswert am Stichtag</dt><dd>am 31.12.: <span class="k4">4,20 € je kg</span> (Wiederbeschaffungspreis laut Preisliste des Lieferanten)</dd></dl></div>
+    <h3 class="lkh">Lagerkartei: Farbstoff</h3>
+    <p class="legend">Gleiche Farbe = gleicher Wert aus dem Sachverhalt: <span class="k1">Anfangsbestand</span> <span class="k2">Zugang</span> <span class="k3">Abgang</span> <span class="k4">Tageswert</span></p>
+    <div class="lkw"><table class="lk">
+      <thead><tr><th>Datum</th><th>Vorgang</th><th>Menge</th><th>Preis je kg</th><th>Durchschnittswert je kg</th><th>Wert</th></tr></thead>
+      <tbody>
+        <tr><td>1.1.</td><td>Anfangsbestand</td><td class="k1">1.000 kg</td><td class="k1">4,00 €</td><td></td><td class="k1">4.000,00 €</td></tr>
+        <tr><td>10.3.</td><td>+ Zugang</td><td class="k2">1.500 kg</td><td class="k2">5,00 €</td><td></td><td class="k2">7.500,00 €</td></tr>
+        <tr class="sum"><td>10.3.</td><td>= Bestand</td><td>2.500 kg</td><td></td><td class="gap"><input class="num" data-a="4.6" inputmode="decimal" aria-label="Durchschnittswert nach dem Zugang"> €<button type="button" class="hb" aria-expanded="false" data-h="h0">Hilfe</button></td><td>11.500,00 €</td></tr><tr class="hlp" id="h0" hidden><td colspan="6"><b>Schritt 1 (Zugang)</b><br>Bestand <span class="k1">1.000 kg, 4.000,00 €</span><br>+ Zugang <span class="k2">1.500 kg, 7.500,00 €</span><br>= Bestand 2.500 kg, 11.500,00 €<br><b>Aufgabe:</b> Neuen Durchschnittswert berechnen.<br><b>Formel:</b> Durchschnittswert = <span class="frac"><span>Wert des Bestands + Wert des Zugangs</span><span>Menge des Bestands + Menge des Zugangs</span></span></td></tr>
+        <tr><td>15.6.</td><td>− Abgang</td><td class="k3">1.200 kg</td><td></td><td class="gap"><input class="num" data-a="4.6" inputmode="decimal" aria-label="Durchschnittswert beim Abgang"> €<button type="button" class="hb" aria-expanded="false" data-h="h1">Hilfe</button></td><td class="gap"><input class="num" data-a="5520" inputmode="decimal" aria-label="Wert des Abgangs"> €<button type="button" class="hb" aria-expanded="false" data-h="h2">Hilfe</button></td></tr><tr class="hlp" id="h1" hidden><td colspan="6"><b>Schritt 2 (Abgang)</b><br>Abgang <span class="k3">1.200 kg</span>.<br><b>Aufgabe:</b> Mit welchem Durchschnittswert wird der Abgang bewertet? Wert des Abgangs berechnen.<br><b>Tipp:</b> Der Abgang ändert den Durchschnittswert nicht, er bleibt gleich wie nach dem letzten Zugang.</td></tr><tr class="hlp" id="h2" hidden><td colspan="6"><b>Schritt 2 (Abgang)</b><br>Abgang <span class="k3">1.200 kg</span>.<br><b>Aufgabe:</b> Mit welchem Durchschnittswert wird der Abgang bewertet? Wert des Abgangs berechnen.<br><b>Tipp:</b> Der Abgang ändert den Durchschnittswert nicht, er bleibt gleich wie nach dem letzten Zugang.<br><b>Formel:</b> Wert des Abgangs = Abgangsmenge × Durchschnittswert je kg</td></tr>
+        <tr class="sum"><td>15.6.</td><td>= Endbestand</td><td>1.300 kg</td><td></td><td>4,60 €</td><td>5.980,00 €</td></tr>
+        <tr class="stt"><td colspan="6">Stichtag 31.12.</td></tr>
+        <tr><td>31.12.</td><td>Endbestand zum Durchschnittswert</td><td>1.300 kg</td><td></td><td>4,60 €</td><td>5.980,00 €</td></tr>
+        <tr><td>31.12.</td><td>Tageswert (Wiederbeschaffungspreis)</td><td></td><td class="k4">4,20 €</td><td></td><td></td></tr>
+        <tr><td>31.12.</td><td>Endbestand zum Tageswert</td><td>1.300 kg</td><td class="k4">4,20 €</td><td></td><td>5.460,00 €</td></tr>
+        <tr><td>31.12.</td><td>Bilanzansatz (niedrigerer Wert)</td><td></td><td></td><td></td><td class="gap"><input class="num" data-a="5460" inputmode="decimal" aria-label="Bilanzansatz"> €<button type="button" class="hb" aria-expanded="false" data-h="h3">Hilfe</button></td></tr><tr class="hlp" id="h3" hidden><td colspan="6"><b>Schritt 5 (Vergleich)</b><br><b>Aufgabe:</b> Niederstwertprinzip anwenden: Bilanzansatz bestimmen.<br><b>Formel:</b> Bilanzansatz = niedrigerer Wert aus (Endbestand zum Durchschnittswert; Endbestand zum Tageswert)</td></tr>
+        <tr><td>31.12.</td><td>Außerplanmäßige Abschreibung</td><td></td><td></td><td></td><td class="gap"><input class="num" data-a="520" inputmode="decimal" aria-label="Außerplanmäßige Abschreibung"> €<button type="button" class="hb" aria-expanded="false" data-h="h4">Hilfe</button></td></tr><tr class="hlp" id="h4" hidden><td colspan="6"><b>Schritt 6 (Außerplanmäßige Abschreibung)</b><br><b>Aufgabe:</b> Außerplanmäßige Abschreibung berechnen (Wert zum Durchschnittswert minus Bilanzansatz).<br><b>Formel:</b> Außerplanmäßige Abschreibung = Endbestand zum Durchschnittswert − Bilanzansatz</td></tr>
+      </tbody></table></div>
+    <h3 class="lkh">Buchung der außerplanmäßigen Abschreibung</h3>
+    <div class="lkw"><table class="lk bk">
+      <thead><tr><th>Soll (Kontonummer)</th><th>Betrag</th><th>Haben (Kontonummer)</th><th>Betrag</th></tr></thead>
+      <tbody>
+        <tr><td class="gap"><input class="num" data-a="6000" inputmode="numeric" aria-label="Sollkonto, Kontonummer"></td><td class="gap"><input class="num" data-a="520" inputmode="decimal" aria-label="Betrag Soll"> €</td><td class="gap"><input class="num" data-a="2000" inputmode="numeric" aria-label="Habenkonto, Kontonummer"></td><td class="gap"><input class="num" data-a="520" inputmode="decimal" aria-label="Betrag Haben"> €<button type="button" class="hb" aria-expanded="false" data-h="h5">Hilfe</button></td></tr>
+        <tr class="hlp" id="h5" hidden><td colspan="4"><b>Schritt 7 (Buchung)</b><br>Die außerplanmäßige Abschreibung mindert den Gewinn. Sie ist ein Aufwand. Das Rohstoffkonto wird vermindert.<br><b>Konten:</b> 2000 Rohstoffe, 6000 Aufwendungen für Rohstoffe</td></tr>
+      </tbody></table></div>
+    <div class="loes" id="loes" hidden>
+      <b>Lösung mit Rechnung</b>
+      <ol>
+        <li><b>Durchschnittswert nach dem Zugang:</b> <span class="frac"><span><span class="k1">4.000,00 €</span> + <span class="k2">7.500,00 €</span></span><span>1.000 kg + 1.500 kg</span></span> = <span class="frac"><span>11.500,00 €</span><span>2.500 kg</span></span> = <b>4,60 € je kg</b></li>
+        <li><b>Durchschnittswert beim Abgang:</b> Der Abgang ändert den Durchschnittswert nicht, er bleibt <b>4,60 € je kg</b>.</li>
+        <li><b>Wert des Abgangs:</b> <span class="k3">1.200 kg</span> × 4,60 € = <b>5.520,00 €</b></li>
+        <li><b>Wert des Endbestands:</b> 1.300 kg × 4,60 € = <b>5.980,00 €</b> (kontrolliert: 11.500,00 € − 5.520,00 €)</li>
+        <li><b>Endbestand zum Tageswert:</b> 1.300 kg × <span class="k4">4,20 €</span> = <b>5.460,00 €</b></li>
+        <li><b>Bilanzansatz:</b> Der niedrigere der beiden Werte (5.980,00 € und 5.460,00 €) gilt, also <b>5.460,00 €</b> (§ 253 Abs. 4 HGB).</li>
+        <li><b>Außerplanmäßige Abschreibung:</b> 5.980,00 € − 5.460,00 € = <b>520,00 €</b></li>
+        <li><b>Buchung:</b> 6000 Aufwendungen für Rohstoffe 520,00 € an 2000 Rohstoffe 520,00 €</li>
+      </ol>
+    </div>
+    <div class="tools">
+      <button type="button" class="btn" id="chk">Prüfen</button>
+      <button type="button" class="btn" id="los">Lösung mit Rechnung zeigen</button>
+      <button type="button" class="btn" id="clear">Alles löschen</button>
+      <span class="msg" id="msg">Eure Eingaben bleiben nur auf diesem Gerät gespeichert.</span>
+    </div>
+  </section>
+  <p class="foot">Gesetzestexte: gesetze-im-internet.de, abgerufen am 29.11.2026. Zahlenbeispiel: Farbstoff, ein Rohstoff der Bärchen-Eck GmbH.</p>
+</div>
+
+<script>
+(function(){
+  var LAW = {
+    n3:['§ 252 Abs. 1 Nr. 3 HGB','„Die Vermögensgegenstände und Schulden sind zum Abschlußstichtag einzeln zu bewerten.“'],
+    n4:['§ 252 Abs. 1 Nr. 4 HGB','„Es ist vorsichtig zu bewerten, namentlich sind alle vorhersehbaren Risiken und Verluste, die bis zum Abschlußstichtag entstanden sind, zu berücksichtigen, selbst wenn diese erst zwischen dem Abschlußstichtag und dem Tag der Aufstellung des Jahresabschlusses bekanntgeworden sind; Gewinne sind nur zu berücksichtigen, wenn sie am Abschlußstichtag realisiert sind.“'],
+    p240:['§ 240 Abs. 4 HGB','„Gleichartige Vermögensgegenstände des Vorratsvermögens sowie andere gleichartige oder annähernd gleichwertige bewegliche Vermögensgegenstände und Schulden können jeweils zu einer Gruppe zusammengefaßt und mit dem gewogenen Durchschnittswert angesetzt werden.“'],
+    p255:['§ 255 Abs. 1 Satz 1 HGB','„Anschaffungskosten sind die Aufwendungen, die geleistet werden, um einen Vermögensgegenstand zu erwerben und ihn in einen betriebsbereiten Zustand zu versetzen, soweit sie dem Vermögensgegenstand einzeln zugeordnet werden können.“'],
+    p2531:['§ 253 Abs. 1 Satz 1 HGB','„Vermögensgegenstände sind höchstens mit den Anschaffungs- oder Herstellungskosten, vermindert um die Abschreibungen nach den Absätzen 3 bis 5, anzusetzen.“'],
+    p2533:['§ 253 Abs. 3 Satz 5 HGB (Anlagevermögen)','„Ohne Rücksicht darauf, ob ihre Nutzung zeitlich begrenzt ist, sind bei Vermögensgegenständen des Anlagevermögens bei voraussichtlich dauernder Wertminderung außerplanmäßige Abschreibungen vorzunehmen, um diese mit dem niedrigeren Wert anzusetzen, der ihnen am Abschlussstichtag beizulegen ist.“'],
+    p2535:['§ 253 Abs. 5 Satz 1 HGB','„Ein niedrigerer Wertansatz nach Absatz 3 Satz 5 oder 6 und Absatz 4 darf nicht beibehalten werden, wenn die Gründe dafür nicht mehr bestehen.“'],
+    p2534:['§ 253 Abs. 4 Satz 1 und 2 HGB','„Bei Vermögensgegenständen des Umlaufvermögens sind Abschreibungen vorzunehmen, um diese mit einem niedrigeren Wert anzusetzen, der sich aus einem Börsen- oder Marktpreis am Abschlussstichtag ergibt. Ist ein Börsen- oder Marktpreis nicht festzustellen und übersteigen die Anschaffungs- oder Herstellungskosten den Wert, der den Vermögensgegenständen am Abschlussstichtag beizulegen ist, so ist auf diesen Wert abzuschreiben.“']
+  };
+  function laws(keys){
+    return '<p class="tag">Rechtsgrundlage</p>'+keys.map(function(k){var l=LAW[k];
+      return '<details><summary>'+l[0]+'</summary><blockquote>'+l[1]+'</blockquote></details>';}).join('');
+  }
+  function fr(a,b){return '<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';}
+  function table(head,rows,sumLast){
+    var h='<div class="tw"><table><thead><tr>'+head.map(function(x){return '<th>'+x+'</th>';}).join('')+'</tr></thead><tbody>';
+    rows.forEach(function(r,i){h+='<tr'+(sumLast&&i===rows.length-1?' class="sum"':'')+'>'+r.map(function(x){return '<td'+(/^[\d.,\s€kg]+$/.test(String(x))?' class="n"':'')+'>'+String(x).replace(/ €/g,'\u00a0€')+'</td>';}).join('')+'</tr>';});
+    return h+'</tbody></table></div>';
+  }
+  var HEAD=['','Menge','Preis je kg','Durchschnittswert je kg','Wert'];
+  var DATA={
+    thema:{t:'Gegenstände des Umlaufvermögens mit Hilfe der permanenten Durchschnittswertermittlung bewerten',
+      b:'<p class="tag">Das Umlaufvermögen</p><p>Gegenstand der Bewertung ist das <b>Umlaufvermögen</b>. Das ist Vermögen, das im Betrieb verbraucht, verarbeitet oder verkauft wird, zum Beispiel Rohstoffe im Rohstofflager (Vorräte), Forderungen sowie Kasse und Bank.</p>'+
+        table(['Gruppe','Beispiele'],[['I. Vorräte','Roh-, Hilfs- und Betriebsstoffe, unfertige und fertige Erzeugnisse, Waren, geleistete Anzahlungen'],['II. Forderungen und sonstige Vermögensgegenstände','Kundenforderungen'],['III. Wertpapiere','kurzfristig gehaltene Wertpapiere'],['IV. Flüssige Mittel','Kassenbestand, Bankguthaben, Schecks']])+
+        '<p class="ex">Einteilung nach § 266 HGB, wie in Schmolke/Deitermann, S. 304.</p>'+
+        '<p class="tag">Sammelbewertung</p>'+
+        '<p>Ein Unternehmen kauft gleichartige Gegenstände zu verschiedenen Zeiten und zu verschiedenen Preisen. Einzeln lässt sich das kaum bewerten. Deshalb erlaubt das Gesetz in § 240 Abs. 4 HGB bei gleichartigen Vorräten und anderen gleichartigen oder annähernd gleichwertigen beweglichen Gegenständen eine <b>Sammelbewertung</b> mit dem gewogenen Durchschnittswert.</p>'+
+        '<p>Am Jahresende muss das Unternehmen den Bestand bewerten. Wird dafür nach jedem Zugang ein neuer Durchschnittswert berechnet, heißt das <b>permanente Durchschnittswertermittlung</b>.</p>'+
+        '<p>Der Ausgangswert für die Bewertung sind bei fremdbezogenen Vorräten (zum Beispiel Rohstoffen) die <b>Anschaffungskosten</b>. Selbst hergestellte Erzeugnisse werden mit den Herstellungskosten bewertet.</p>'+
+        laws(['p240'])},
+    lager:{t:'Lager: Vorräte im Umlaufvermögen',
+      b:'<p>Vorräte im Lager (zum Beispiel Rohstoffe oder Waren) gehören zum <b>Umlaufvermögen</b>. Gleichartige Vorräte werden zu verschiedenen Zeiten und Preisen eingekauft und lassen sich im Regal nicht mehr einzeln unterscheiden.</p>'+
+        '<p>Grundsätzlich muss jeder Gegenstand einzeln bewertet werden. Bei gleichartigen Vorräten und anderen gleichartigen oder annähernd gleichwertigen beweglichen Gegenständen erlaubt das Gesetz in § 240 Abs. 4 HGB eine <b>Sammelbewertung</b> mit dem gewogenen Durchschnittswert.</p>'+
+        '<div class="formula">Einzelbewertung ist die Regel, der gewogene Durchschnittswert die Ausnahme für gleichartige Gegenstände.</div>'+
+        laws(['n3','p240'])},
+    zugang:{t:'Schritt 1: Zugang, Durchschnittswert neu berechnen',
+      b:'<p>Nach <b>jedem Zugang</b> wird der Durchschnittswert neu bestimmt. Das heißt „permanent“ oder „gleitend“.</p>'+
+        '<div class="formula">Durchschnittswert = '+fr('Wert des Bestands + Wert des Zugangs','Menge des Bestands + Menge des Zugangs')+'</div>'+
+        '<p class="ex">Beispiel Farbstoff</p>'+
+        table(HEAD,[['Bestand','1.000 kg','4,00 €','','4.000,00 €'],['+ Zugang','1.500 kg','5,00 €','','7.500,00 €'],['= Bestand','2.500 kg','','4,60 €','11.500,00 €']],true)+
+        '<p><span style="white-space:nowrap">Durchschnittswert = '+fr('4.000,00 € + 7.500,00 €','1.000 kg + 1.500 kg')+' = <b>4,60 € je kg</b></span>. Der einfache Mittelwert (4,00 € + 5,00 €) : 2 = 4,50 € berücksichtigt nicht, dass von den beiden Preisen unterschiedlich viel gekauft wurde. § 240 Abs. 4 HGB verlangt den gewogenen Durchschnittswert.</p>'+
+        laws(['p255','p240'])},
+    abgang:{t:'Schritt 2: Abgang, mit dem letzten Durchschnittswert bewerten',
+      b:'<p>Was aus dem Lager in die Produktion entnommen wird, bewertet man mit dem <b>zuletzt berechneten Durchschnittswert</b>. Welche Einheiten genau entnommen werden, muss man dafür nicht wissen. Wert und Menge sinken im gleichen Verhältnis, deshalb bleibt der Durchschnittswert gleich.</p>'+
+        '<div class="formula" style="white-space:nowrap;font-size:.82em">Wert des Abgangs = Abgangsmenge × letzter Durchschnittswert</div>'+
+        '<p class="ex">Beispiel Farbstoff</p>'+
+        table(HEAD,[['Bestand','2.500 kg','','4,60 €','11.500,00 €'],['− Abgang','1.200 kg','','4,60 €','5.520,00 €'],['= Bestand','1.300 kg','','4,60 €','5.980,00 €']],true)+
+        laws(['p240'])},
+    kartei:{t:'Lagerkartei: alles in einer Tabelle',
+      b:'<p>In der Lagerkartei steht jeder Vorgang in einer Zeile. Nach jedem Zugang kommt eine Zeile „= Bestand“ mit dem neuen Durchschnittswert.</p>'+
+        table(['','Datum','Menge in kg','Preis je kg','Gesamtwert'],[
+          ['Anfangsbestand','1.1.','1.000','4,00 €','4.000,00 €'],
+          ['+ Zugang','10.3.','1.500','5,00 €','7.500,00 €'],
+          ['= Bestand','10.3.','2.500','4,60 €','11.500,00 €'],
+          ['− Abgang','15.6.','1.200','4,60 €','5.520,00 €'],
+          ['= Bestand','15.6.','1.300','4,60 €','5.980,00 €']],true)+
+        '<p>Auf dieser Grundlage vergleicht man am Stichtag den Schlussbestand mit dem Tageswert.</p>'},
+    stichtag:{t:'Schritt 3 und 4: Endbestand und Tageswert',
+      b:'<p class="tag">Der Tageswert</p><p>Zum Abschlussstichtag braucht man den <b>Tageswert</b>: den Preis, den man an diesem Tag für die <b>Wiederbeschaffung</b> desselben Gegenstands zahlen müsste. Man schaut also auf den <b>Beschaffungsmarkt</b>, nicht auf den eigenen Verkaufspreis.</p>'+
+        '<div class="merk">Tageswert = Preis, den ich heute für denselben Gegenstand bei einem Neueinkauf zahlen müsste</div>'+
+        '<p class="tag">Quellen</p>'+
+        table(['Quelle','Beispiel'],[['Börsen- oder Marktpreis am Stichtag','Preisnotierung (zum Beispiel für Rohstoffe)'],['Aktuelle Preisliste oder Angebot des Lieferanten','Angebot vom Stichtag'],['Letzte Rechnung des Lieferanten','letzte Eingangsrechnung vor dem Stichtag']])+
+        '<p class="tag">Inventur</p><p>Die Mengen werden am Stichtag durch Inventur erfasst. Die „permanente Inventur“ betrifft die Mengen und ist etwas anderes als die permanente Durchschnittswertermittlung, die den Preis betrifft.</p>'+
+        '<p>Der Tageswert kommt nicht aus den laufenden Vorgängen der Lagerkartei, sondern von außen. Er wird mit dem Wert zum Durchschnittswert verglichen.</p>'+
+        '<p class="tag">Maßgeblicher Zeitpunkt</p><p>Es zählt der Tageswert <b>am Stichtag</b>.</p>'+
+        '<p class="tag">Beispiel Farbstoff</p>'+
+        '<div class="formula">Beispiel: Tageswert 4,20 € je kg, also 1.300 kg × 4,20 € = 5.460,00 €</div>'+
+        '<p>Der Schlussbestand ist dann zweimal bewertet: zum Durchschnittswert (5.980,00 €) und zum Tageswert (5.460,00 €).</p>'+laws(['p2534'])},
+    waage:{t:'Schritt 5: Strenges Niederstwertprinzip',
+      b:'<p class="tag">Das Prinzip</p><p>Im Umlaufvermögen gilt das <b>strenge Niederstwertprinzip</b>. Von zwei möglichen Werten am Stichtag, den durchschnittlichen Anschaffungskosten und dem Tageswert, wird immer der <b>niedrigere</b> angesetzt. Die Anschaffungskosten sind die Obergrenze.</p>'+
+        '<p class="tag">Zeitpunkt</p><p>Am Abschlussstichtag, nachdem der Bestand bewertet wurde. Das ist Pflicht („muss“).</p>'+
+        '<p class="tag">Begründung</p><p>Die Handelsbilanz schützt die Gläubiger. Verluste, die bis zum Stichtag entstanden sind, werden berücksichtigt, Gewinne erst, wenn sie realisiert sind (Vorsichtsprinzip).</p>'+
+        '<p class="tag">Vergleich</p>'+
+        table(['Vergleich am Bilanzstichtag','Bewertung und Maßnahme'],[
+          ['Tageswert <b>niedriger</b> als der Durchschnittswert<br>(Beispiel: 4,20 € &lt; Durchschnittswert 4,60 €)','<b>Pflicht</b> zur außerplanmäßigen Abschreibung auf den niedrigeren Tageswert.<br>Bilanzansatz: <b>Tageswert</b> (5.460,00 €)'],
+          ['Tageswert <b>höher</b> als der Durchschnittswert<br>(Beispiel: 5,00 € &gt; Durchschnittswert 4,60 €)','Ansatz zum Durchschnittswert (Anschaffungskosten). Höhere Werte dürfen nicht angesetzt werden (Realisationsprinzip).<br>Bilanzansatz: <b>Durchschnittswert</b> (5.980,00 €)']])+
+        '<div class="merk">Im Umlaufvermögen gilt immer der niedrigere Wert. Aufwerten über die Anschaffungskosten ist nicht erlaubt.</div>'+laws(['p2534','p2531'])},
+    bilanz:{t:'Schritt 6 und 7: Bilanzansatz, außerplanmäßige Abschreibung und Buchung',
+      b:'<p>Der niedrigere Wert kommt als <b>Bilanzansatz</b> unter „Rohstoffe“ in die Bilanz. Der Unterschied zwischen dem Wert zum Durchschnittswert und dem Bilanzansatz ist die <b>außerplanmäßige Abschreibung</b> auf den Tageswert. Sie wird nicht nach Plan vorgenommen, sondern erst am Stichtag, und sie mindert den Gewinn.</p>'+
+        table(['Berechnung','Betrag'],[['Wert zum Durchschnittswert','5.980,00 €'],['− Bilanzansatz','5.460,00 €'],['= außerplanmäßige Abschreibung','520,00 €']],true)+
+        '<p class="tag">Buchung</p>'+
+        '<p>Die außerplanmäßige Abschreibung ist ein Aufwand. Sie wird gebucht, indem das Rohstoffkonto vermindert wird:</p>'+
+        table(['Soll','Betrag','Haben','Betrag'],[['6000 Aufwendungen für Rohstoffe','520,00 €','2000 Rohstoffe','520,00 €']])+
+        '<p class="tag">Wenn der Wert wieder steigt (Zuschreibung)</p>'+
+        '<p>Steigt der Tageswert später wieder, wird höchstens bis zu den Anschaffungskosten zugeschrieben (Wertaufholungsgebot). Aufwerten über die Anschaffungskosten ist nie erlaubt.</p>'+laws(['n4','p2534','p2535'])}
+  };
+  var ORDER=[['thema','Thema'],['zugang','1 Zugang'],['abgang','2 Abgang'],['stichtag','3–4 Stichtag'],['waage','5 Vergleich'],['bilanz','6–7 Bilanz']];
+  var panel=document.getElementById('panel'), chips=document.getElementById('chips');
+  var hs=[].slice.call(document.querySelectorAll('.hs'));
+  chips.innerHTML=ORDER.map(function(o){return '<button type="button" class="chip" data-id="'+o[0]+'">'+o[1]+'</button>';}).join('');
+  function intro(){
+    panel.innerHTML='<h2>Wie wird das Lager bewertet?</h2><p>Das Bild zeigt den Weg des Rohstoffs und den Weg der Bewertung. Klickt auf einen Teil, dann öffnet sich hier die Erklärung mit Formel, Beispiel und Paragraf. Der Arbeitsauftrag öffnet sich mit dem Bild „Arbeitsauftrag“.</p>'+
+      '<p><b>Reihenfolge:</b> Zugang, Abgang, Stichtag, Vergleich, Bilanz. Das Lager und die Lagerkartei gehören dazu.</p>';
+  }
+  function openTask(){
+    var w=document.getElementById('work'); w.hidden=!w.hidden;
+    document.querySelector('.grid').hidden=!w.hidden;
+    document.getElementById('subtxt').hidden=!w.hidden;
+    var g=document.querySelector('.hs[data-id="aufgabe"]'); g.classList.toggle('on',!w.hidden);
+    if(window.scrollTo) window.scrollTo(0,0);
+  }
+  document.getElementById('back').addEventListener('click',openTask);
+  function show(id){
+    var d=DATA[id]; if(!d) return;
+    panel.innerHTML='<h2>'+d.t+'</h2>'+d.b;
+    hs.forEach(function(g){if(g.getAttribute('data-id')==='aufgabe')return;g.classList.toggle('on',g.getAttribute('data-id')===id);});
+    [].forEach.call(chips.children,function(c){c.classList.toggle('on',c.getAttribute('data-id')===id);});
+  }
+  hs.forEach(function(g){
+    function act(){var id=g.getAttribute('data-id'); if(id==='aufgabe'){openTask();}else{show(id);}}
+    g.addEventListener('click',act);
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
+  });
+  [].forEach.call(document.querySelectorAll('.hb'),function(b){b.addEventListener('click',function(){var r=document.getElementById(b.getAttribute('data-h'));r.hidden=!r.hidden;b.setAttribute('aria-expanded',String(!r.hidden));b.textContent=r.hidden?'Hilfe':'Hilfe zu';b.textContent=r.hidden?'Hilfe':'Hilfe aus';});});
+  chips.addEventListener('click',function(e){var b=e.target.closest('.chip'); if(b) show(b.getAttribute('data-id'));});
+  document.getElementById('go').addEventListener('click',function(){document.getElementById('start').hidden=true;var t=document.getElementById('ttl');t.classList.add('link');t.tabIndex=0;t.setAttribute('role','button');document.getElementById('subtxt').hidden=false;document.querySelector('.grid').hidden=false;show('thema');});
+
+  (function(){var t=document.getElementById('ttl');t.addEventListener('click',function(){if(t.classList.contains('link'))show('thema');});t.addEventListener('keydown',function(e){if(t.classList.contains('link')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show('thema');}});})();
+  /* Arbeitsauftrag: Beispiel mit Lücken */
+  var KEY='baerchen-eck-uebersicht-informieren-v2';
+  var msg=document.getElementById('msg'), work=document.getElementById('work');
+  var nums=[].slice.call(work.querySelectorAll('input.num'));
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return {};}}
+  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+  function num(v){var t=String(v).replace(/€/g,'').replace(/\s/g,'');if(t.indexOf(',')>-1){t=t.replace(/\./g,'').replace(',','.');}else if(/^\d{1,3}(\.\d{3})+$/.test(t)){t=t.replace(/\./g,'');}var x=parseFloat(t);return isNaN(x)?null:x;}
+  var saved=load();
+  nums.forEach(function(f,i){
+    f.value=saved['n'+i]||'';
+    f.addEventListener('input',function(){f.classList.remove('ok','bad');var o=load();o['n'+i]=f.value;save(o);});
+  });
+  work.addEventListener('click',function(e){
+    var b=e.target.closest('[data-show]'); if(!b) return;
+    show(b.getAttribute('data-show'));
+    var svg=document.querySelector('svg'); if(svg&&svg.scrollIntoView) svg.scrollIntoView({block:'start'});
+  });
+  document.getElementById('chk').addEventListener('click',function(){
+    var ok=0,leer=0;
+    nums.forEach(function(f){
+      f.classList.remove('ok','bad');
+      if(f.value.trim()===''){leer++;return;}
+      var v=num(f.value);
+      if(v!==null&&Math.abs(v-parseFloat(f.getAttribute('data-a')))<0.005){f.classList.add('ok');ok++;}else{f.classList.add('bad');}
+    });
+    msg.textContent=ok+' von '+nums.length+' Feldern richtig'+(leer?' ('+leer+' noch leer)':'')+'.';
+  });
+  document.getElementById('los').addEventListener('click',function(){var l=document.getElementById('loes');l.hidden=!l.hidden;});
+  document.getElementById('clear').addEventListener('click',function(){
+    nums.forEach(function(f){f.value='';f.classList.remove('ok','bad');});
+    document.getElementById('loes').hidden=true;
+    save({}); msg.textContent='Alle Eingaben gelöscht.';
+  });
+})();
+</script>
